@@ -584,34 +584,6 @@ a {
   margin-bottom: 2.25rem;
 }
 
-.hero-pillars {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.75rem;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  color: var(--ink-muted);
-  font-size: 0.88rem;
-  font-weight: 500;
-}
-
-.hero-pillars li {
-  position: relative;
-  padding-left: 1rem;
-}
-
-.hero-pillars li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 .hero-visual {
   position: relative;
 }
@@ -1607,6 +1579,24 @@ a.about-card:hover {
   color: var(--ink-muted);
 }
 
+.post-meta > span:first-child {
+  color: var(--accent-hover);
+}
+
+.card-example {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--bg-tint);
+}
+
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -1769,10 +1759,6 @@ a.about-card:hover {
   .pilot-actions .btn,
   .contact-actions .btn {
     width: 100%;
-  }
-
-  .hero-pillars {
-    gap: 0.5rem 1.25rem;
   }
 
   .product-showcase,

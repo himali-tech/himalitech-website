@@ -94,6 +94,19 @@
     });
   });
 
+  // Scroll to on-page sections without adding #section to the address bar.
+  document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var id = link.getAttribute('href').slice(1);
+      var target = id && document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView();
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    });
+  });
+
   var subLinks = document.querySelectorAll('.subnav-links a[href^="#"]');
   if ('IntersectionObserver' in window && subLinks.length) {
     var spy = new IntersectionObserver(function (entries) {
