@@ -461,7 +461,8 @@ a {
 }
 
 .page-hero {
-  --ridge-h: clamp(80px, 11vw, 160px);
+  /* Same shape as the inner drawing (1440 x 192), so the peaks are never cut off */
+  --ridge-h: clamp(96px, 13.4vw, 320px);
 }
 
 /* Kanchenjunga range behind the Darjeeling hills, with a network line across the summits */

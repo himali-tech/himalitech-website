@@ -102,16 +102,20 @@
         <div class="hero-backdrop" aria-hidden="true">
         <div class="hero-wash"></div>
         <div class="hero-grid"></div>
-        <svg class="hero-ridge" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice">
-          <path class="mtn-far" d="M0,70 C90,48 170,40 250,58 C330,76 400,34 490,30 C580,26 640,62 720,56 C800,50 860,18 950,22 C1040,26 1100,60 1190,52 C1280,44 1350,30 1440,40 L1440,160 L0,160 Z"/>
-          <path class="mtn-mid" d="M0,100 C120,80 220,92 330,84 C440,76 520,100 640,96 C760,92 840,72 960,78 C1080,84 1160,100 1280,92 C1360,86 1410,82 1440,84 L1440,160 L0,160 Z"/>
-          <path class="mtn-near" d="M0,132 C160,116 280,128 420,122 C560,116 660,134 800,130 C940,126 1040,112 1180,118 C1300,124 1380,118 1440,114 L1440,160 L0,160 Z"/>
-          <polyline class="mtn-net" points="250,58 490,30 720,56 950,22 1190,52 1440,40"/>
+        <svg class="hero-ridge" viewBox="0 128 1440 192" preserveAspectRatio="xMidYMax slice">
+          <path class="mtn-far" d="M0,270.5 L90,256.8 L160,262.2 L240,237.5 L300,245.8 L370,221.0 L420,229.2 L480,204.5 L530,214.4 L590,192.4 L640,201.2 L700,182.5 L760,170.4 L800,179.2 L840,175.9 L880,188.0 L940,196.8 L990,190.2 L1050,208.9 L1120,203.4 L1190,221.0 L1260,214.4 L1330,232.0 L1440,226.5 L1440,320.0 L0,320.0 Z"/>
+          <path class="mtn-snow" d="M575,197.9 L590,192.4 L640,201.2 L700,182.5 L760,170.4 L800,179.2 L840,175.9 L880,188.0 L940,196.8 L990,190.2 L1020,199.6 L985,201.2 L950,205.6 L915,199.0 L880,201.2 L850,192.4 L825,196.8 L800,190.2 L775,194.6 L745,188.0 L715,196.8 L690,194.6 L660,205.6 L630,207.8 L600,203.4 Z"/>
+          <path class="mtn-mid" d="M0,281.5 C120,262.2 220,267.8 320,256.8 C420,245.8 500,262.2 600,254.0 C700,245.8 780,267.8 900,260.6 C1010,254.0 1100,243.0 1200,251.2 C1300,259.5 1380,254.0 1440,248.5 L1440,320.0 L0,320.0 Z"/>
+          <path class="mtn-near" d="M0,303.5 C150,288.1 260,298.0 380,291.4 C520,283.7 620,300.2 760,295.8 C900,291.4 1000,281.5 1120,288.1 C1240,294.7 1340,288.1 1440,284.2 L1440,320.0 L0,320.0 Z"/>
+          <polyline class="mtn-net" points="240,237.5 370,221.0 480,204.5 590,192.4 760,170.4 840,175.9 990,190.2 1120,203.4 1260,214.4"/>
           <g class="mtn-nodes">
-            <circle cx="250" cy="58" r="2.5"/><circle cx="490" cy="30" r="3"/><circle cx="720" cy="56" r="2.5"/>
-            <circle cx="1190" cy="52" r="2.5"/><circle cx="950" cy="22" r="3.5"/>
+            <circle cx="240" cy="237.5" r="2.5"/><circle cx="370" cy="221.0" r="2.5"/><circle cx="480" cy="204.5" r="3"/>
+            <circle cx="590" cy="192.4" r="3"/><circle cx="840" cy="175.9" r="3"/><circle cx="990" cy="190.2" r="3"/>
+            <circle cx="1120" cy="203.4" r="2.5"/><circle cx="1260" cy="214.4" r="2.5"/>
+            <circle cx="760" cy="170.4" r="4"/>
           </g>
-          <circle class="mtn-pulse" cx="950" cy="22" r="3.5"/>
+          <circle class="mtn-pulse" cx="760" cy="170.4" r="4"/>
+          <path class="mtn-signal" transform="translate(0 122.4)" d="M745,30 A21,21 0 0 1 775,30 M737,20 A33,33 0 0 1 783,20"/>
         </svg>
       </div>
         <div class="container">
@@ -129,12 +133,12 @@
           <p>
             Societiq runs many housing societies on one backend and one database. That is the normal
             way to build software like this: it keeps costs down and makes every improvement reach every
-            society at once. It also creates the worst bug a product like ours could have: one
-            society&rsquo;s flats, dues or complaints showing up for another.
+            society at once. It also creates the most serious failure a product like ours could
+            have: one society&rsquo;s flats, dues or complaints becoming visible to another.
           </p>
           <p>
-            The usual guard is to add <code>WHERE society_id = ?</code> to every query. That works
-            until somebody forgets it once. So we treat the query filter as a convenience, and put the
+            The usual safeguard is to add <code>WHERE society_id = ?</code> to every query. That works
+            only as long as no query ever omits it. So we treat the query filter as a convenience, and put the
             real rule in the database.
           </p>
 
@@ -204,9 +208,9 @@
           <h2>What it costs</h2>
           <p>
             Row-level security is not free. Every query carries an extra condition, so indexes need
-            <code>society_id</code> in them, and the rules take care to write and review. We think
-            that is a fair price. A missing <code>WHERE</code> should be a bug we fix, not a breach we
-            report.
+            <code>society_id</code> in them, and the rules take care to write and review. We consider
+            that a fair price: a missing <code>WHERE</code> clause should be a bug we fix, not a
+            breach we report.
           </p>
           <p>
             We do this kind of work for clients too. If you are building something that holds data for
@@ -239,9 +243,9 @@
       <div class="container">
         <div class="cta-band reveal">
           <div>
-            <h2>Have something to build?</h2>
-            <p>Tell us what you need in a few lines: what it is, who it is for, and any deadline.</p>
-            <p class="cta-note">Buttons open your email app. No mail app? Write to <a href="mailto:info@himalitech.in">info@himalitech.in</a>.</p>
+            <h2>Start a project with us</h2>
+            <p>Share a short description of what you need, who it is for and your timeline. We will respond with next steps.</p>
+            <p class="cta-note">These buttons open your email app. You can also write to <a href="mailto:info@himalitech.in">info@himalitech.in</a>.</p>
           </div>
           <div class="hero-actions">
             <a href="mailto:info@himalitech.in?subject=Project%20enquiry&amp;body=What%20do%20you%20want%20to%20build%3F%0A%0AWho%20is%20it%20for%3F%0A%0AAny%20deadline%20or%20budget%20in%20mind%3F%0A%0AYour%20name%20and%20organisation%3A%0A" class="btn btn-primary"><span>Start a project</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5L8 8.5L13.5 4.5M3 3.5H13C13.55 3.5 14 3.95 14 4.5V11.5C14 12.05 13.55 12.5 13 12.5H3C2.45 12.5 2 12.05 2 11.5V4.5C2 3.95 2.45 3.5 3 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
