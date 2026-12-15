@@ -22,17 +22,16 @@
     (function () {
       try {
         var saved = localStorage.getItem('himalitech-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-          var meta = document.getElementById('theme-color-meta');
-          if (meta) meta.setAttribute('content', saved === 'dark' ? '#1f1e1d' : '#fdfcfa');
-        }
+        var theme = (saved === 'dark' || saved === 'light') ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#1f1e1d' : '#fdfcfa');
       } catch (e) {}
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <meta name="robots" content="noindex">
 </head>
@@ -63,7 +62,8 @@
           <a href="/security/" class="nav-link">Security</a>
           <a href="/careers/" class="nav-link">Careers</a>
           <a href="/blog/" class="nav-link">Blog</a>
-          <a href="/contact/" class="nav-link nav-cta">Contact</a>
+          <a href="/contact/" class="nav-link">Contact</a>
+          <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="nav-link nav-cta">Book a demo</a>
         </nav>
 
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle theme">

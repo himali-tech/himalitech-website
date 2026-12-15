@@ -22,17 +22,16 @@
     (function () {
       try {
         var saved = localStorage.getItem('himalitech-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-          var meta = document.getElementById('theme-color-meta');
-          if (meta) meta.setAttribute('content', saved === 'dark' ? '#1f1e1d' : '#fdfcfa');
-        }
+        var theme = (saved === 'dark' || saved === 'light') ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#1f1e1d' : '#fdfcfa');
       } catch (e) {}
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -62,7 +61,8 @@
           <a href="/security/" class="nav-link is-active" aria-current="page">Security</a>
           <a href="/careers/" class="nav-link">Careers</a>
           <a href="/blog/" class="nav-link">Blog</a>
-          <a href="/contact/" class="nav-link nav-cta">Contact</a>
+          <a href="/contact/" class="nav-link">Contact</a>
+          <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="nav-link nav-cta">Book a demo</a>
         </nav>
 
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle theme">
@@ -199,6 +199,7 @@
           <div>
             <h2>Found a security issue?</h2>
             <p>If you believe you have found a security problem in anything we run, please tell us privately. We will look into every report.</p>
+            <p class="cta-note">Buttons open your email app. No mail app? Write to <a href="mailto:info@himalitech.in">info@himalitech.in</a>.</p>
           </div>
           <div class="hero-actions">
             <a href="mailto:info@himalitech.in?subject=Security%20report" class="btn btn-primary"><span>Report a security issue</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5L8 8.5L13.5 4.5M3 3.5H13C13.55 3.5 14 3.95 14 4.5V11.5C14 12.05 13.55 12.5 13 12.5H3C2.45 12.5 2 12.05 2 11.5V4.5C2 3.95 2.45 3.5 3 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

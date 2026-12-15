@@ -22,17 +22,16 @@
     (function () {
       try {
         var saved = localStorage.getItem('himalitech-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-          var meta = document.getElementById('theme-color-meta');
-          if (meta) meta.setAttribute('content', saved === 'dark' ? '#1f1e1d' : '#fdfcfa');
-        }
+        var theme = (saved === 'dark' || saved === 'light') ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#1f1e1d' : '#fdfcfa');
       } catch (e) {}
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
   {
@@ -68,7 +67,7 @@
       <div class="header-actions">
         <nav id="primary-nav" class="site-nav" aria-label="Primary">
           <div class="nav-item has-menu">
-            <button type="button" class="nav-link nav-menu-btn" aria-expanded="false" aria-controls="menu-products">
+            <button type="button" class="nav-link nav-menu-btn is-active" aria-expanded="false" aria-controls="menu-products">
               <span>Products</span>
               <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
@@ -83,7 +82,8 @@
           <a href="/security/" class="nav-link">Security</a>
           <a href="/careers/" class="nav-link">Careers</a>
           <a href="/blog/" class="nav-link">Blog</a>
-          <a href="/contact/" class="nav-link nav-cta">Contact</a>
+          <a href="/contact/" class="nav-link">Contact</a>
+          <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="nav-link nav-cta">Book a demo</a>
         </nav>
 
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle theme">
@@ -139,8 +139,9 @@
           </p>
           <div class="hero-actions">
             <a href="/societiq/" class="btn btn-primary"><span>Explore Societiq</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="btn btn-secondary"><span>Book a demo</span></a>
+            <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="btn btn-secondary"><span>Book a demo</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5L8 8.5L13.5 4.5M3 3.5H13C13.55 3.5 14 3.95 14 4.5V11.5C14 12.05 13.55 12.5 13 12.5H3C2.45 12.5 2 12.05 2 11.5V4.5C2 3.95 2.45 3.5 3 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
+          <p class="action-note">&ldquo;Book a demo&rdquo; opens your email app &middot; <a href="mailto:info@himalitech.in">info@himalitech.in</a></p>
 
           <ul class="hero-pillars" aria-label="Studio focus">
             <li>Multi-product studio</li>
@@ -186,25 +187,6 @@
         </div>
       </div>
 
-      <div class="container principles-wrap">
-        <div class="principles-grid reveal-stagger">
-          <div class="principle">
-            <span class="principle-num">01</span>
-            <h3>Purpose-built</h3>
-            <p>Each product solves a concrete operational problem rather than adding unnecessary complexity.</p>
-          </div>
-          <div class="principle">
-            <span class="principle-num">02</span>
-            <h3>Reliability first</h3>
-            <p>Strong data isolation, thoughtful defaults, and predictable cloud infrastructure.</p>
-          </div>
-          <div class="principle">
-            <span class="principle-num">03</span>
-            <h3>Long-term craft</h3>
-            <p>Software structured to stay fast, clear, and maintainable as real usage grows.</p>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="section section-alt">
@@ -337,9 +319,10 @@
           <div>
             <h2>Let&rsquo;s talk.</h2>
             <p>Ask for a Societiq demo, join the pilot, or just say hello. We read every email.</p>
+            <p class="cta-note">Buttons open your email app. No mail app? Write to <a href="mailto:info@himalitech.in">info@himalitech.in</a>.</p>
           </div>
           <div class="hero-actions">
-            <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="btn btn-primary"><span>Book a demo</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="btn btn-primary"><span>Book a demo</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5L8 8.5L13.5 4.5M3 3.5H13C13.55 3.5 14 3.95 14 4.5V11.5C14 12.05 13.55 12.5 13 12.5H3C2.45 12.5 2 12.05 2 11.5V4.5C2 3.95 2.45 3.5 3 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a href="/contact/" class="btn btn-secondary"><span>Other ways to reach us</span></a>
           </div>
         </div>

@@ -22,17 +22,16 @@
     (function () {
       try {
         var saved = localStorage.getItem('himalitech-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
-          var meta = document.getElementById('theme-color-meta');
-          if (meta) meta.setAttribute('content', saved === 'dark' ? '#1f1e1d' : '#fdfcfa');
-        }
+        var theme = (saved === 'dark' || saved === 'light') ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#1f1e1d' : '#fdfcfa');
       } catch (e) {}
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -62,7 +61,8 @@
           <a href="/security/" class="nav-link">Security</a>
           <a href="/careers/" class="nav-link">Careers</a>
           <a href="/blog/" class="nav-link">Blog</a>
-          <a href="/contact/" class="nav-link nav-cta">Contact</a>
+          <a href="/contact/" class="nav-link">Contact</a>
+          <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="nav-link nav-cta">Book a demo</a>
         </nav>
 
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle theme">
@@ -106,9 +106,10 @@
           <h1>Societiq runs your housing society from your phone.</h1>
           <p class="hero-lead">Bills, UPI payments, expenses, complaints, notices and verified technicians, in one transparent platform for owners, tenants, committees and technicians.</p>
           <div class="hero-actions">
-            <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="btn btn-primary"><span>Book a demo</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a href="mailto:info@himalitech.in?subject=Societiq%20launch%20updates&amp;body=Please%20let%20me%20know%20when%20Societiq%20launches.%0A%0AName%3A%0ACity%3A%0A" class="btn btn-secondary"><span>Get launch updates</span></a>
+            <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="btn btn-primary"><span>Book a demo</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5L8 8.5L13.5 4.5M3 3.5H13C13.55 3.5 14 3.95 14 4.5V11.5C14 12.05 13.55 12.5 13 12.5H3C2.45 12.5 2 12.05 2 11.5V4.5C2 3.95 2.45 3.5 3 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="mailto:info@himalitech.in?subject=Societiq%20launch%20updates&amp;body=Please%20let%20me%20know%20when%20Societiq%20launches.%0A%0AName%3A%0ACity%3A%0A" class="btn btn-secondary"><span>Get launch updates</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5L8 8.5L13.5 4.5M3 3.5H13C13.55 3.5 14 3.95 14 4.5V11.5C14 12.05 13.55 12.5 13 12.5H3C2.45 12.5 2 12.05 2 11.5V4.5C2 3.95 2.45 3.5 3 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
+          <p class="action-note">&ldquo;Book a demo&rdquo; opens your email app &middot; <a href="mailto:info@himalitech.in">info@himalitech.in</a></p>
         </div>
         <div class="hero-visual mock-stage" aria-hidden="true">
           <div class="mock-cards">
@@ -148,17 +149,61 @@
       </div>
     </section>
 
-    <section class="section">
+    <nav class="subnav" aria-label="On this page">
+      <div class="container subnav-inner">
+        <span class="subnav-title">Societiq</span>
+        <div class="subnav-links">
+          <a href="#overview">Overview</a>
+          <a href="#residents">Residents</a>
+          <a href="#committees">Committees</a>
+          <a href="#technicians">Technicians</a>
+          <a href="#platform">Platform</a>
+          <a href="#pilot">Pilot</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="btn btn-primary subnav-cta"><span>Book a demo</span></a>
+      </div>
+    </nav>
+
+    <div class="mobile-demo-bar" id="mobile-demo-bar">
+      <div>
+        <strong>Societiq for your society</strong>
+        <span>Free demo for your committee</span>
+      </div>
+      <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="btn btn-primary"><span>Book a demo</span></a>
+    </div>
+
+    <section id="overview" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">The problem</p>
+          <p class="eyebrow">Before and after</p>
           <h2>Societies still run on paper, Excel and WhatsApp.</h2>
-          <p class="section-lead">Bills arrive on paper or in chats, owners can&rsquo;t see where the money goes, dues are chased by hand, complaints get lost, and records disappear when the committee changes.</p>
+          <p class="section-lead">Here is what changes for each group of people.</p>
+        </div>
+        <div class="compare reveal-stagger" role="table" aria-label="Today compared with Societiq">
+          <div class="compare-row compare-head" role="row">
+            <span role="columnheader">For</span><span role="columnheader">Today</span><span role="columnheader">With Societiq</span>
+          </div>
+          <div class="compare-row" role="row">
+            <strong role="rowheader">Owners</strong>
+            <span role="cell">Bills on paper or WhatsApp, unclear where the money goes, repairs from whoever the guard knows</span>
+            <span role="cell">One-tap UPI payment and instant receipts; every expense with its bill; verified technicians at fixed prices</span>
+          </div>
+          <div class="compare-row" role="row">
+            <strong role="rowheader">Committees</strong>
+            <span role="cell">Excel registers, chasing dues, complaints lost in group chats, records lost at every committee change</span>
+            <span role="cell">Bills sent with one tap, automatic reminders, approvals by two people, everything kept when the committee changes</span>
+          </div>
+          <div class="compare-row" role="row">
+            <strong role="rowheader">Technicians</strong>
+            <span role="cell">Irregular work through contacts</span>
+            <span role="cell">Steady jobs nearby, paid weekly</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section id="residents" class="section section-alt">
       <div class="container split reveal">
         <div class="split-copy">
           <p class="eyebrow">For owners &amp; tenants</p>
@@ -193,7 +238,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section id="committees" class="section">
       <div class="container split split-reverse reveal">
         <div class="split-copy">
           <p class="eyebrow">For managing committees</p>
@@ -227,7 +272,7 @@
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section id="technicians" class="section section-alt">
       <div class="container split reveal">
         <div class="split-copy">
           <p class="eyebrow">For verified technicians</p>
@@ -258,7 +303,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section id="platform" class="section">
       <div class="container">
         <div class="section-header">
           <p class="eyebrow">The platform</p>
@@ -399,10 +444,11 @@
           <div>
             <h2>See Societiq for your society.</h2>
             <p>A short call with your committee is the fastest way to see if Societiq fits.</p>
+            <p class="cta-note">Buttons open your email app. No mail app? Write to <a href="mailto:info@himalitech.in">info@himalitech.in</a>.</p>
           </div>
           <div class="hero-actions">
-            <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="btn btn-primary"><span>Book a demo</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a href="mailto:info@himalitech.in?subject=Societiq%20launch%20updates&amp;body=Please%20let%20me%20know%20when%20Societiq%20launches.%0A%0AName%3A%0ACity%3A%0A" class="btn btn-secondary"><span>Get launch updates</span></a>
+            <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A" class="btn btn-primary"><span>Book a demo</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5L8 8.5L13.5 4.5M3 3.5H13C13.55 3.5 14 3.95 14 4.5V11.5C14 12.05 13.55 12.5 13 12.5H3C2.45 12.5 2 12.05 2 11.5V4.5C2 3.95 2.45 3.5 3 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="mailto:info@himalitech.in?subject=Societiq%20launch%20updates&amp;body=Please%20let%20me%20know%20when%20Societiq%20launches.%0A%0AName%3A%0ACity%3A%0A" class="btn btn-secondary"><span>Get launch updates</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5L8 8.5L13.5 4.5M3 3.5H13C13.55 3.5 14 3.95 14 4.5V11.5C14 12.05 13.55 12.5 13 12.5H3C2.45 12.5 2 12.05 2 11.5V4.5C2 3.95 2.45 3.5 3 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </div>
