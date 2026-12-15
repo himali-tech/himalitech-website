@@ -1,6 +1,6 @@
 # Himali Tech logo kit
 
-The logo is the **himali tech** wordmark: "himali" in bold Inter, with each i topped by a small clay mountain peak (Kanchenjunga), and "tech" in a lighter grey. The **icon** is one i with its peak on a near-black rounded square.
+The logo is the **himali tech** wordmark: "himali" in bold Inter, with each i topped by a small clay mountain peak (Kanchenjunga), and "tech" in a lighter grey. The **icon** is the clay peak on its own, on an ivory rounded square.
 
 All wordmark files are the same design. SVG and PDF are vector (letters converted to shapes, no font needed) and scale to any size. PNGs are 2288 x 664 with transparent backgrounds.
 
