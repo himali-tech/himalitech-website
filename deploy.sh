@@ -11,6 +11,6 @@ out() {
 BUCKET=$(out BucketName)
 DIST=$(out DistributionId)
 
-aws s3 cp index.html "s3://$BUCKET/index.html" --content-type "text/html; charset=utf-8" --cache-control "public, max-age=300"
-aws s3 cp styles.css "s3://$BUCKET/styles.css" --content-type "text/css; charset=utf-8" --cache-control "public, max-age=300"
+aws s3 sync . "s3://$BUCKET/" --delete --cache-control "public, max-age=300" \
+  --exclude ".git/*" --exclude "infra/*" --exclude "deploy.sh" --exclude "README.md" --exclude "CNAME" --exclude ".DS_Store"
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --query Invalidation.Id --output text

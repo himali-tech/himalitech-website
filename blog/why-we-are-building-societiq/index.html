@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why we're building Societiq | Himali Tech blog</title>
+  <meta name="description" content="Paper bills, WhatsApp groups and Excel registers still run most housing societies in India. Here is the problem we saw, and what we are doing about it.">
+  <meta name="theme-color" content="#fdfcfa" id="theme-color-meta">
+  <link rel="canonical" href="https://himalitech.in/blog/why-we-are-building-societiq/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:site_name" content="Himali Tech">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why we're building Societiq | Himali Tech blog">
+  <meta property="og:description" content="Paper bills, WhatsApp groups and Excel registers still run most housing societies in India. Here is the problem we saw, and what we are doing about it.">
+  <meta property="og:url" content="https://himalitech.in/blog/why-we-are-building-societiq/">
+  <meta property="og:image" content="https://himalitech.in/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('himalitech-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', saved === 'dark' ? '#1f1e1d' : '#fdfcfa');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Why we're building Societiq",
+    "description": "Paper bills, WhatsApp groups and Excel registers still run most housing societies in India. Here is the problem we saw, and what we are doing about it.",
+    "datePublished": "2026-12-15",
+    "author": { "@type": "Organization", "name": "Himali Tech" },
+    "publisher": { "@type": "Organization", "name": "Himali Tech", "url": "https://himalitech.in/" },
+    "mainEntityOfPage": "https://himalitech.in/blog/why-we-are-building-societiq/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Himali Tech home">
+        <span class="wordmark" aria-hidden="true">h<span class="wm-i">&#305;<svg class="wm-peak" viewBox="0 0 30 24" aria-hidden="true"><path d="M0 24L11 4L17 13L21 8L30 24Z" fill="#d97757"/><path d="M11 4L14.6 10.2L11.3 12.2L8.2 9.6Z" fill="var(--bg)"/></svg></span>mal<span class="wm-i">&#305;<svg class="wm-peak" viewBox="0 0 30 24" aria-hidden="true"><path d="M0 24L11 4L17 13L21 8L30 24Z" fill="#d97757"/><path d="M11 4L14.6 10.2L11.3 12.2L8.2 9.6Z" fill="var(--bg)"/></svg></span><span class="wm-tech">tech</span></span>
+      </a>
+
+      <div class="header-actions">
+        <nav id="primary-nav" class="site-nav" aria-label="Primary">
+          <a href="/societiq/" class="nav-link">Societiq</a>
+          <a href="/about/" class="nav-link">About</a>
+          <a href="/security/" class="nav-link">Security</a>
+          <a href="/careers/" class="nav-link">Careers</a>
+          <a href="/blog/" class="nav-link is-active" aria-current="page">Blog</a>
+          <a href="/contact/" class="nav-link nav-cta">Contact</a>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <section class="page-hero">
+        <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-wash"></div>
+        <div class="hero-grid"></div>
+        <svg class="hero-ridge" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice">
+          <path class="mtn-far" d="M0,70 C90,48 170,40 250,58 C330,76 400,34 490,30 C580,26 640,62 720,56 C800,50 860,18 950,22 C1040,26 1100,60 1190,52 C1280,44 1350,30 1440,40 L1440,160 L0,160 Z"/>
+          <path class="mtn-mid" d="M0,100 C120,80 220,92 330,84 C440,76 520,100 640,96 C760,92 840,72 960,78 C1080,84 1160,100 1280,92 C1360,86 1410,82 1440,84 L1440,160 L0,160 Z"/>
+          <path class="mtn-near" d="M0,132 C160,116 280,128 420,122 C560,116 660,134 800,130 C940,126 1040,112 1180,118 C1300,124 1380,118 1440,114 L1440,160 L0,160 Z"/>
+          <polyline class="mtn-net" points="250,58 490,30 720,56 950,22 1190,52 1440,40"/>
+          <g class="mtn-nodes">
+            <circle cx="250" cy="58" r="2.5"/><circle cx="490" cy="30" r="3"/><circle cx="720" cy="56" r="2.5"/>
+            <circle cx="1190" cy="52" r="2.5"/><circle cx="950" cy="22" r="3.5"/>
+          </g>
+          <circle class="mtn-pulse" cx="950" cy="22" r="3.5"/>
+        </svg>
+      </div>
+        <div class="container">
+          <div class="hero-copy">
+            <a class="back-link" href="/blog/"><span aria-hidden="true">&larr;</span> All posts</a>
+            <div class="post-meta"><time datetime="2026-12-15">15 December 2026</time><span>Himali Tech team</span><span>4 min read</span></div>
+            <h1 style="margin-top: 0.75rem;">Why we&rsquo;re building Societiq</h1>
+            <p class="hero-lead">Paper bills, WhatsApp groups and Excel registers still run most housing societies in India. Here is the problem we saw, and what we are doing about it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container prose">
+          <p>
+            Most housing societies in India are run by volunteers. A Secretary, a Treasurer and a few
+            committee members give their evenings and weekends to keep the lights on, the water
+            running and the accounts straight. The tools they have for that job have barely changed
+            in twenty years.
+          </p>
+
+          <h2>What we saw</h2>
+          <ul>
+            <li><strong>Owners</strong> get bills on paper or in a WhatsApp message, and are often not sure where their money goes.</li>
+            <li><strong>Committees</strong> keep registers in Excel, chase dues one by one, and lose complaints in busy group chats.</li>
+            <li><strong>When the committee changes</strong>, records go with the old members, and the new team starts again from scratch.</li>
+            <li><strong>When something breaks</strong>, residents call whoever the guard knows, at whatever price is asked.</li>
+            <li><strong>Technicians</strong> get irregular work through contacts, with no steady flow of jobs.</li>
+          </ul>
+
+          <h2>What Societiq does</h2>
+          <p>
+            Societiq runs a housing society from people&rsquo;s phones. It is three apps and two web
+            portals, each built for one group of people:
+          </p>
+          <ul>
+            <li><strong>Owners and tenants</strong> get their bills, pay by UPI with an instant receipt, see the society&rsquo;s expenses, raise complaints and book repairs.</li>
+            <li><strong>Committees</strong> send bills with one tap, get automatic reminders, manage complaints and notices, and keep everything when the committee changes.</li>
+            <li><strong>Verified technicians</strong> get steady jobs nearby at fixed prices, and are paid weekly.</li>
+          </ul>
+
+          <h2>The principles behind it</h2>
+          <p>A few rules shape every part of the product:</p>
+          <ul>
+            <li><strong>The society&rsquo;s money stays with the society.</strong> Maintenance goes straight to its own bank account. (<a href="/blog/why-societiq-never-holds-your-money/">More on that here.</a>)</li>
+            <li><strong>Two people for important decisions.</strong> Committee changes and key money actions need a second member to approve.</li>
+            <li><strong>Nobody decides about their own flat.</strong> Conflicts of interest are handled by the product, not by trust.</li>
+            <li><strong>Each society&rsquo;s data is kept apart</strong>, and stored in India. See <a href="/security/">Security &amp; trust</a>.</li>
+          </ul>
+
+          <h2>Where we are</h2>
+          <p>
+            Societiq is in development. The product design is complete, and we are preparing for
+            pilots with a small number of housing societies before a wider launch. We build it
+            together with the committees and residents who use it.
+          </p>
+          <p>
+            If you are on a society committee and this sounds familiar, we would love to hear from
+            you. <a href="mailto:info@himalitech.in?subject=Societiq%20demo%20request&amp;body=Society%20name%3A%0ACity%3A%0ANumber%20of%20flats%3A%0AYour%20role%20%28e.g.%20Secretary%2C%20Treasurer%29%3A%0A">Ask for a demo</a> or
+            <a href="mailto:info@himalitech.in?subject=Societiq%20launch%20updates&amp;body=Please%20let%20me%20know%20when%20Societiq%20launches.%0A%0AName%3A%0ACity%3A%0A">get launch updates</a>.
+          </p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="/" class="brand" aria-label="Himali Tech home">
+            <span class="wordmark" aria-hidden="true">h<span class="wm-i">&#305;<svg class="wm-peak" viewBox="0 0 30 24" aria-hidden="true"><path d="M0 24L11 4L17 13L21 8L30 24Z" fill="#d97757"/><path d="M11 4L14.6 10.2L11.3 12.2L8.2 9.6Z" fill="var(--bg)"/></svg></span>mal<span class="wm-i">&#305;<svg class="wm-peak" viewBox="0 0 30 24" aria-hidden="true"><path d="M0 24L11 4L17 13L21 8L30 24Z" fill="#d97757"/><path d="M11 4L14.6 10.2L11.3 12.2L8.2 9.6Z" fill="var(--bg)"/></svg></span><span class="wm-tech">tech</span></span>
+          </a>
+          <p>Dependable web and mobile software for everyday operations. Built in Siliguri, at the foot of the Darjeeling hills.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/societiq/">Societiq</a></li>
+            <li><a href="/societiq/#pilot">Pilot programme</a></li>
+            <li><a href="/security/">Security &amp; trust</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/careers/">Careers</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Himali Tech &middot; Siliguri, West Bengal, India</span>
+        <div class="footer-bottom-links">
+          <a href="mailto:info@himalitech.in">info@himalitech.in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/main.js"></script>
+</body>
+</html>

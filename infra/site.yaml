@@ -45,7 +45,7 @@ Resources:
       Name: himalitech-www-redirect
       AutoPublish: true
       FunctionConfig:
-        Comment: Redirect www to the bare domain
+        Comment: Redirect www to the bare domain; serve index.html for folder URLs
         Runtime: cloudfront-js-2.0
       FunctionCode: !Sub |
         function handler(event) {
@@ -55,6 +55,15 @@ Resources:
               statusCode: 301,
               statusDescription: 'Moved Permanently',
               headers: { location: { value: 'https://${DomainName}' + req.uri } }
+            };
+          }
+          if (req.uri.endsWith('/')) {
+            req.uri += 'index.html';
+          } else if (!req.uri.split('/').pop().includes('.')) {
+            return {
+              statusCode: 301,
+              statusDescription: 'Moved Permanently',
+              headers: { location: { value: req.uri + '/' } }
             };
           }
           return req;
@@ -104,7 +113,7 @@ Resources:
         CustomErrorResponses:
           - ErrorCode: 403 # S3 answers 403 for missing keys
             ResponseCode: 404
-            ResponsePagePath: /index.html
+            ResponsePagePath: /404.html
         ViewerCertificate:
           AcmCertificateArn: !Ref Certificate
           SslSupportMethod: sni-only
