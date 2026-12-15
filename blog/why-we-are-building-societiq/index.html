@@ -58,7 +58,18 @@
 
       <div class="header-actions">
         <nav id="primary-nav" class="site-nav" aria-label="Primary">
-          <a href="/societiq/" class="nav-link">Societiq</a>
+          <div class="nav-item has-menu">
+            <button type="button" class="nav-link nav-menu-btn" aria-expanded="false" aria-controls="menu-products">
+              <span>Products</span>
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="nav-menu" id="menu-products">
+              <a href="/societiq/" class="nav-menu-link">
+                <strong>Societiq</strong>
+                <span>Housing society management and home services</span>
+              </a>
+            </div>
+          </div>
           <a href="/about/" class="nav-link">About</a>
           <a href="/security/" class="nav-link">Security</a>
           <a href="/careers/" class="nav-link">Careers</a>

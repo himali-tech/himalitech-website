@@ -18,7 +18,7 @@
 
   --header-bg: rgba(253, 252, 250, 0.85);
   --header-bg-scrolled: rgba(253, 252, 250, 0.95);
-  --mobile-nav-bg: rgba(253, 252, 250, 0.98);
+  --mobile-nav-bg: #fdfcfa;
   --grid-line: rgba(20, 20, 19, 0.03);
   --wash-1: rgba(217, 119, 87, 0.07);
   --wash-2: rgba(204, 189, 160, 0.12);
@@ -77,7 +77,7 @@
 
   --header-bg: rgba(31, 30, 29, 0.82);
   --header-bg-scrolled: rgba(31, 30, 29, 0.95);
-  --mobile-nav-bg: rgba(38, 38, 36, 0.98);
+  --mobile-nav-bg: #262624;
   --grid-line: rgba(250, 249, 245, 0.035);
   --wash-1: rgba(217, 119, 87, 0.08);
   --wash-2: rgba(163, 160, 151, 0.06);
@@ -2649,5 +2649,116 @@ a.about-card:hover h3 {
 
   .wordmark {
     font-size: 1.35rem;
+  }
+}
+
+/* Products dropdown in the header */
+.has-menu {
+  position: relative;
+}
+
+.nav-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.nav-chevron {
+  transition: transform 0.2s ease;
+}
+
+.nav-menu-btn[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  z-index: 60;
+  min-width: 280px;
+  padding: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+.has-menu.is-open .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: hover) and (min-width: 941px) {
+  .has-menu:hover .nav-menu,
+  .has-menu:focus-within .nav-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  .has-menu:hover .nav-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.nav-menu-link {
+  display: block;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.nav-menu-link:hover,
+.nav-menu-link[aria-current="page"] {
+  background: var(--bg-tint);
+}
+
+.nav-menu-link strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.nav-menu-link span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 940px) {
+  .nav-menu-btn {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .nav-menu {
+    position: static;
+    display: none;
+    min-width: 0;
+    margin: 0.25rem 0 0.25rem 0.75rem;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .has-menu.is-open .nav-menu {
+    display: block;
+    transform: none;
   }
 }
