@@ -5,32 +5,19 @@
   }
 
   var rootEl = document.documentElement;
-  var themeBtn = document.getElementById('theme-toggle');
   var themeMeta = document.getElementById('theme-color-meta');
-  var applyTheme = function (theme, persist) {
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var applyTheme = function () {
+    var theme = darkQuery && darkQuery.matches ? 'dark' : 'light';
     rootEl.setAttribute('data-theme', theme);
     if (themeMeta) {
       themeMeta.setAttribute('content', theme === 'dark' ? '#1f1e1d' : '#fdfcfa');
     }
-    if (themeBtn) {
-      var isDark = theme === 'dark';
-      themeBtn.setAttribute('aria-pressed', String(isDark));
-      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-    }
-    if (persist) {
-      try {
-        localStorage.setItem('himalitech-theme', theme);
-      } catch (e) {}
-    }
   };
 
-  applyTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
-
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var current = rootEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      applyTheme(current === 'dark' ? 'light' : 'dark', true);
-    });
+  applyTheme();
+  if (darkQuery && darkQuery.addEventListener) {
+    darkQuery.addEventListener('change', applyTheme);
   }
 
   var header = document.getElementById('site-header');
