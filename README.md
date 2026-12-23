@@ -1,6 +1,6 @@
 # Himali Tech Website (`himalitech.in`)
 
-Static multi-page website for **Himali Tech**. Plain HTML, CSS and a little JavaScript: no build step, no forms, no backend. Every call to action is a `mailto:info@himalitech.in` link with the subject filled in.
+Static multi-page website for **Himali Tech**. Plain HTML, CSS and a little JavaScript: no build step and no backend of its own. One page has a form (`/societiq/join/`), sent to the Societiq API. Every other call to action is a `mailto:info@himalitech.in` link with the subject filled in.
 
 ## Pages
 
@@ -8,6 +8,7 @@ Static multi-page website for **Himali Tech**. Plain HTML, CSS and a little Java
 |---|---|
 | `/` | `index.html` |
 | `/societiq/` | `societiq/index.html` (product, pilot programme, FAQ) |
+| `/societiq/join/` | `societiq/join/index.html` + `join.js` (a society asks for Societiq) |
 | `/about/` | `about/index.html` (story, founder, company facts) |
 | `/security/` | `security/index.html` |
 | `/careers/` | `careers/index.html` |
@@ -29,6 +30,8 @@ python3 -m http.server 8080
 ```
 
 Then visit `http://localhost:8080`.
+
+To try the form, serve the site on port 8088 (`python3 -m http.server 8088`): on `localhost` the form is sent to the local Societiq API on port 8080, which accepts it only from there.
 
 ## Adding a blog post
 

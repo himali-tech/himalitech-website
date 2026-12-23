@@ -2954,3 +2954,100 @@ html:has(.subnav) {
     padding-bottom: 6rem;
   }
 }
+
+/* The form on /societiq/join/ */
+.join-form,
+.join-done {
+  max-width: 34rem;
+}
+
+.join-form[hidden],
+.join-done[hidden] {
+  display: none;
+}
+
+.join-form h2 {
+  font-size: 1.4rem;
+  margin: 0 0 1.25rem;
+}
+
+.join-form .field + h2 {
+  margin-top: 2.5rem;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--form-error);
+}
+
+.field-hint,
+.join-note {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.join-note {
+  margin: 1.75rem 0 1.25rem;
+}
+
+.join-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.field-error,
+.form-error {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--form-error);
+}
+
+.form-error {
+  margin: 0 0 1rem;
+}
+
+.join-done:focus {
+  outline: none;
+}
+
+.join-done p {
+  margin: 0.75rem 0 1.5rem;
+}
+
+:root {
+  --form-error: #b3261e;
+}
+
+[data-theme="dark"] {
+  --form-error: #f2b8b5;
+}
