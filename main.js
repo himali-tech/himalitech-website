@@ -59,28 +59,6 @@
     });
   }
 
-  document.querySelectorAll('.has-menu').forEach(function (item) {
-    var btn = item.querySelector('.nav-menu-btn');
-    if (!btn) return;
-    var setOpen = function (open) {
-      item.classList.toggle('is-open', open);
-      btn.setAttribute('aria-expanded', String(open));
-    };
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setOpen(!item.classList.contains('is-open'));
-    });
-    document.addEventListener('click', function (e) {
-      if (!item.contains(e.target)) setOpen(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && item.classList.contains('is-open')) {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-  });
-
   // Scroll to on-page sections without adding #section to the address bar.
   document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(function (link) {
     link.addEventListener('click', function (e) {
