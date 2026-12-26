@@ -50,6 +50,7 @@
 
   --accent: #d97757;
   --accent-hover: #b8532f;
+  --accent-on-soft: #a84927; /* clay text on accent-soft, 4.85 to 1 */
   --accent-soft: #f6e9e2;
   --accent-border: #ecc8b6;
 
@@ -81,7 +82,7 @@
 
   --badge-bg: #f6e9e2;
   --badge-border: #ecc8b6;
-  --badge-text: #b8532f;
+  --badge-text: #a84927;
   --badge-dot: #d97757;
 
   --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -109,6 +110,7 @@
 
   --accent: #d97757;
   --accent-hover: #e8957a;
+  --accent-on-soft: #e8957a;
   --accent-soft: #3a2a23;
   --accent-border: #5c3a2c;
 
@@ -285,7 +287,7 @@ a {
 }
 
 .nav-link.is-active:not(.nav-cta) {
-  color: var(--accent-hover);
+  color: var(--accent-on-soft);
   background: var(--accent-soft);
 }
 
@@ -517,7 +519,7 @@ a {
   border-radius: 999px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
-  color: var(--accent-hover);
+  color: var(--accent-on-soft);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -691,7 +693,7 @@ a {
   border-radius: 14px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
-  color: var(--accent-hover);
+  color: var(--accent-on-soft);
   flex-shrink: 0;
 }
 
@@ -844,7 +846,7 @@ a {
   border-radius: 5px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
-  color: var(--accent-hover);
+  color: var(--accent-on-soft);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.7rem;
   font-weight: 700;
@@ -2026,12 +2028,12 @@ a.about-card:hover h3 {
 }
 
 .cta-band .btn-primary {
-  background: var(--accent);
-  color: #ffffff;
+  background: #faf9f5;
+  color: #141413;
 }
 
 .cta-band .btn-primary:hover {
-  background: #c4643f;
+  background: #ffffff;
 }
 
 .cta-band .btn-secondary {
@@ -2458,7 +2460,7 @@ a.about-card:hover h3 {
   padding: 0 0.35rem;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent-hover);
+  color: var(--accent-on-soft);
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -2799,7 +2801,7 @@ html:has(.subnav) {
 }
 
 .subnav-links a.is-active {
-  color: var(--accent-hover);
+  color: var(--accent-on-soft);
   background: var(--accent-soft);
 }
 
