@@ -68,9 +68,6 @@
   --tech: #d97757;
 
   --card-glass: rgba(255, 255, 255, 0.92);
-  --main-node-bg: linear-gradient(135deg, #f4f2ec, #fbfaf6);
-  --ecosystem-bg: linear-gradient(180deg, #fbfaf6, #f4f2ec);
-  --contact-bg: linear-gradient(135deg, #fbfaf6 0%, #f4f2ec 100%);
 
   --btn-primary-bg: #141413;
   --btn-primary-hover: #000000;
@@ -125,9 +122,6 @@
   --tech: #e08a6c;
 
   --card-glass: rgba(38, 38, 36, 0.92);
-  --main-node-bg: linear-gradient(135deg, #30302e, #262624);
-  --ecosystem-bg: linear-gradient(180deg, #262624, #2c2b29);
-  --contact-bg: linear-gradient(135deg, #262624 0%, #2e2d2b 100%);
 
   --btn-primary-bg: #faf9f5;
   --btn-primary-hover: #ffffff;
@@ -671,7 +665,7 @@ a {
 
 /* Platform Suite Strip (3 Apps + 2 Web) */
 .ecosystem-strip {
-  background: var(--ecosystem-bg);
+  background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 1.4rem;
@@ -839,7 +833,7 @@ a {
   grid-template-columns: 1.15fr 0.85fr;
   gap: 2.5rem;
   align-items: center;
-  background: var(--contact-bg);
+  background: var(--bg-tint);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 3rem;
@@ -1091,7 +1085,7 @@ a.about-card:hover {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem 2.5rem;
-  background: var(--contact-bg);
+  background: var(--bg-subtle);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 2.5rem 3rem;
@@ -1132,7 +1126,7 @@ a.about-card:hover {
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: var(--main-node-bg);
+  background: var(--bg-tint);
   border: 1px solid var(--border-strong);
   font-family: var(--font-display);
   font-size: 1.75rem;
