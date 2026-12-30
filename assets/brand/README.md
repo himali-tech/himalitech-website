@@ -1,28 +1,30 @@
 # Himali Tech logo kit
 
-The logo is the **himali tech** wordmark: "himali" in bold Inter, with each i topped by a small clay mountain peak (Kanchenjunga), and "tech" in a lighter grey. The **icon** is the clay peak on its own, on an ivory rounded square.
+The logo since 30 Dec 2026. The one before it ("himali tech" with a peak on each i) is in this repository's history, up to commit `b58a695`.
 
-All wordmark files are the same design. SVG and PDF are vector (letters converted to shapes, no font needed) and scale to any size. PNGs are 2288 x 664 with transparent backgrounds.
+The logo is the HT mark with the name beside it. The crossbar of the H is a mountain peak, and the end of the T is a small clay square, like a typing cursor. In the name, the T of "Tech" is the Nepali letter ट.
+
+All letters are shapes, so no font is needed. Logo PNGs have transparent backgrounds.
 
 | File | Use |
 |---|---|
-| `himalitech-logo-light.*` | Light or white backgrounds (documents, invoices, letterheads, signatures) |
-| `himalitech-logo-dark.*` | Dark backgrounds (slides, banners) |
-| `himalitech-logo-black.*` | One colour, black: stamps, engraving, fax/photocopies, light coloured backgrounds |
-| `himalitech-logo-white.*` | One colour, white: photos and strong coloured backgrounds, embroidery |
-| `himalitech-icon.svg`, `himalitech-icon-1024/512/400/180.png` | Square spots: profile pictures (WhatsApp, LinkedIn, Google), app icons, favicons |
+| `himalitech-logo-light.*` | Light or white backgrounds |
+| `himalitech-logo-dark.*` | Dark backgrounds |
+| `himalitech-logo-black.*`, `himalitech-logo-white.*` | One colour: stamps, engraving, photos, strong coloured backgrounds |
+| `himalitech-logo-small-light.*`, `himalitech-logo-small-dark.*` | Small places such as page headers and side menus: the name has a plain T |
+| `himalitech-icon-light*` | Rounded icon for light backgrounds: profile pictures, app icons |
+| `himalitech-icon-dark*` | Rounded icon for dark backgrounds |
+| `himalitech-icon-store*` | Square icon for app stores and phone home screens, which round the corners themselves |
+| `favicon.svg`, `favicon-16/32/48.png` | Browser tabs: simplified shapes; the SVG follows light and dark mode |
 
-Which format:
-
-- **SVG**: websites and design tools.
-- **PDF**: printers, signboards, banners, merchandise (any size).
-- **PNG**: Word, PowerPoint, Google Docs, email signatures.
+Which format: **SVG** for websites and design tools, **PDF** for printers and signboards, **PNG** for Word, PowerPoint and email.
 
 Rules:
 
-- Use the icon, not the wordmark, in square spaces or when the logo would be under about 120 px wide.
-- Keep clear space around the logo of at least the height of a peak.
+- Use the small version when the logo is under about 300 px wide, and the icon alone under about 120 px.
+- Keep clear space around the logo of at least the width of the clay square.
 - Don't stretch, recolour, rotate, add effects or retype the logo; use these files.
-- Colours: ink `#141413`, grey `#6b6a64` (dark version `#a3a097`), clay `#d97757`, ivory `#faf9f5`.
+- In ordinary text and legal papers, write "Himali Tech".
+- Colours: ink `#141413`, ivory `#faf9f5`, clay `#d97757`.
 
-Fonts: Inter, SIL Open Font License 1.1 (see `../fonts/README.md`).
+The letters come from Oxanium (SIL Open Font License 1.1); the ट is drawn for this logo.

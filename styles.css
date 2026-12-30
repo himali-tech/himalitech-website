@@ -1575,35 +1575,12 @@ h1, h2, h3, h4 {
 
 /* ===== v2 premium layer ===== */
 
-/* Wordmark: "himali tech", the dots on the i's are small peaks */
+/* Logo: the HT mark and the name, in the text colour with a clay cursor */
 .wordmark {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 1.375rem;
-  letter-spacing: -0.045em;
-  line-height: 1;
+  display: block;
+  width: auto;
+  height: 30px;
   color: var(--ink);
-  white-space: nowrap;
-}
-
-.wm-i {
-  position: relative;
-  display: inline-block;
-}
-
-.wm-peak {
-  position: absolute;
-  top: -0.17em;
-  left: 50%;
-  width: 0.42em;
-  height: 0.33em;
-  transform: translateX(-50%);
-}
-
-.wm-tech {
-  margin-left: 0.16em;
-  font-weight: 500;
-  color: var(--ink-muted);
 }
 
 /* More space */
@@ -1893,13 +1870,6 @@ a.about-card:hover h3 {
 
   .cta-band {
     padding: 2rem 1.5rem;
-  }
-}
-
-@media (max-width: 620px) {
-
-  .wordmark {
-    font-size: 1.375rem;
   }
 }
 
