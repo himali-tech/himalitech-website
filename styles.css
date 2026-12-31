@@ -530,7 +530,7 @@ a {
   color: var(--ink-muted);
 }
 
-/* Societiq Showcase Card */
+/* DivyHomes Showcase Card */
 .product-showcase {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1900,7 +1900,7 @@ a.about-card:hover h3 {
   font-weight: 600;
 }
 
-/* Sticky "on this page" bar for the Societiq page */
+/* Sticky "on this page" bar for the DivyHomes page */
 html:has(.subnav) {
   scroll-padding-top: 140px;
 }
@@ -2033,7 +2033,7 @@ html:has(.subnav) {
   }
 
   .compare-row span:nth-of-type(2)::before {
-    content: "With Societiq: ";
+    content: "With DivyHomes: ";
     font-weight: 600;
     color: var(--accent-hover);
   }
@@ -2047,7 +2047,7 @@ html:has(.subnav) {
   }
 }
 
-/* Phone: "Book a demo" bar pinned to the bottom of the Societiq page */
+/* Phone: "Book a demo" bar pinned to the bottom of the DivyHomes page */
 .mobile-demo-bar {
   display: none;
 }

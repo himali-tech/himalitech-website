@@ -7,13 +7,14 @@ Static multi-page website for **Himali Tech**. Plain HTML, CSS and a little Java
 | URL | File |
 |---|---|
 | `/` | `index.html` |
-| `/societiq/` | `societiq/index.html` (product, pilot programme, FAQ) |
+| `/divyhomes/` | `divyhomes/index.html` (product, pilot programme, FAQ) |
 | `/about/` | `about/index.html` (story, founder, company facts) |
 | `/security/` | `security/index.html` |
 | `/careers/` | `careers/index.html` |
 | `/blog/` | `blog/index.html`, one folder per post under `blog/` |
 | `/contact/` | `contact/index.html` |
 | `/privacy/`, `/terms/` | legal pages |
+| `/societiq/` and three blog posts with the old name | only lead to the new addresses (renamed on 31 Dec 2026) |
 | any missing page | `404.html` |
 
 Shared files: `styles.css`, `main.js` (theme toggle, mobile menu, scroll reveal, copy email), `favicon.svg`, `assets/` (logo, social-share image `og-image.png`, Gmail logo `gmail-logo.png`), `sitemap.xml`, `robots.txt`.
@@ -32,7 +33,7 @@ Then visit `http://localhost:8080`.
 
 ## Adding a blog post
 
-1. Copy a folder in `blog/` (for example `blog/why-we-are-building-societiq/`) to `blog/<new-slug>/`.
+1. Copy a folder in `blog/` (for example `blog/why-we-are-building-divyhomes/`) to `blog/<new-slug>/`.
 2. Edit the title, description, canonical and `og:url`, the JSON-LD block, the date and the text.
 3. Add a card for it at the top of `blog/index.html` (and in "From the blog" on `index.html` if it should show on the home page).
 4. Add its URL to `sitemap.xml`.
